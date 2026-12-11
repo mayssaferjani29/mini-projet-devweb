@@ -1,0 +1,306 @@
+/* ============================================================
+   Thème CarnetVax (version 3)
+   ------------------------------------------------------------
+   Inspiré d'une application mobile de suivi de santé :
+   fond vert pastel, cartes blanches très arrondies, tuiles
+   colorées et anneaux de progression.
+
+   Bootstrap 5.3 fournit la grille, la barre de navigation, les
+   formulaires et les boutons. Ce fichier ne change que leur
+   apparence, en redéfinissant les variables de Bootstrap.
+   Il est chargé APRÈS Bootstrap dans le layout.
+   ============================================================ */
+
+/* ---------- Police Nunito, installée en local (public/fonts) ---------- */
+@font-face {
+    font-family: 'Nunito';
+    src: url('../fonts/nunito-latin-wght-normal.woff2') format('woff2');
+    font-weight: 200 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ---------- Couleurs et réglages communs ---------- */
+:root {
+    --cv-ink: #22301A;          /* texte principal */
+    --cv-muted: #5A6A50;        /* texte secondaire */
+    --cv-green: #A9D86E;        /* vert clair du modèle */
+    --cv-green-deep: #3F7A22;   /* vert foncé : boutons et liens */
+    --cv-green-soft: #D5EDB8;   /* fond vert pâle */
+    --cv-blue: #D3ECF7;
+    --cv-pink: #FADADD;
+    --cv-yellow: #FFF1B8;
+    --cv-line: #E3EBD6;         /* traits et pistes des anneaux */
+    --cv-radius: 28px;          /* arrondi des grandes cartes */
+    --cv-shadow: 0 10px 30px rgba(80, 110, 40, 0.10);
+
+    /* Variables de Bootstrap redéfinies */
+    --bs-body-font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --bs-body-color: var(--cv-ink);
+    --bs-secondary-color: var(--cv-muted);
+    --bs-link-color: var(--cv-green-deep);
+    --bs-link-color-rgb: 63, 122, 34;
+    --bs-link-hover-color: #2B5715;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #E4F2B8 0, #F1F8DF 360px, #F8FBF0 100%) no-repeat;
+    background-color: #F8FBF0;
+}
+
+/* ---------- Titres et textes ---------- */
+.cv-title {
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+.cv-sub { color: var(--cv-muted); margin: 0; }
+
+/* ---------- Barre de navigation : une carte blanche arrondie ---------- */
+.cv-nav {
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: var(--cv-shadow);
+    padding: 0.55rem 0.9rem;
+}
+.cv-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--cv-ink);
+}
+.cv-brand:hover { color: var(--cv-ink); }
+.cv-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--cv-green);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+.cv-nav .nav-link {
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    font-weight: 700;
+    color: var(--cv-muted);
+}
+.cv-nav .nav-link:hover,
+.cv-nav .nav-link.active {
+    background: var(--cv-green-soft);
+    color: #2F5E14;
+}
+.cv-user { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; }
+.cv-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--cv-yellow);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+.cv-role {
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--cv-blue);
+}
+
+/* ---------- Cartes ---------- */
+.cv-card {
+    background: #fff;
+    border-radius: var(--cv-radius);
+    box-shadow: var(--cv-shadow);
+    padding: 1.5rem;
+}
+.cv-card-head {
+    background: linear-gradient(150deg, #B9E083 0%, #8FC956 100%);
+    margin: -1.5rem -1.5rem 1.5rem;
+    padding: 1.5rem;
+    border-radius: var(--cv-radius) var(--cv-radius) 0 0;
+}
+
+/* ---------- Carte d'accueil verte (comme « Mon plan du jour ») ---------- */
+.cv-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem;
+    border-radius: 36px;
+    background: linear-gradient(150deg, #B9E083 0%, #8FC956 100%);
+    box-shadow: var(--cv-shadow);
+}
+/* Grand cercle clair décoratif */
+.cv-hero::after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    top: -70px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+}
+.cv-hero > * { position: relative; z-index: 1; }
+
+/* ---------- Tuiles de statistiques colorées ---------- */
+.cv-tile {
+    height: 100%;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--cv-radius);
+}
+.cv-tile .l { font-weight: 700; margin-bottom: 0.6rem; }
+.cv-tile .n { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+.cv-tile .c { margin-top: 0.4rem; font-size: 0.9rem; color: rgba(34, 48, 26, 0.75); }
+.cv-blue   { background: var(--cv-blue); }
+.cv-pink   { background: var(--cv-pink); }
+.cv-yellow { background: var(--cv-yellow); }
+.cv-green  { background: var(--cv-green-soft); }
+.cv-grey   { background: #E8ECE4; }
+
+/* ---------- Anneau de progression (100 % CSS, sans JavaScript) ----------
+   Réglages passés dans l'attribut style de la balise :
+     --p    : pourcentage affiché (0 à 100)
+     --size : diamètre de l'anneau
+     --w    : épaisseur de l'anneau                                      */
+.ring {
+    --p: 0;
+    --size: 120px;
+    --w: 14px;
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: conic-gradient(var(--cv-green-deep) calc(var(--p) * 1%), var(--cv-line) 0);
+}
+/* Disque blanc au centre : il laisse visible seulement le contour */
+.ring::before {
+    content: "";
+    position: absolute;
+    inset: var(--w);
+    border-radius: 50%;
+    background: #fff;
+}
+.ring span {
+    position: relative;
+    font-weight: 800;
+    font-size: calc(var(--size) * 0.22);
+}
+.cv-hero .ring { background: conic-gradient(var(--cv-green-deep) calc(var(--p) * 1%), rgba(255, 255, 255, 0.6) 0); }
+
+/* ---------- Pastilles de statut ---------- */
+.cv-pill {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+.cv-pill-fait      { background: var(--cv-green-soft); color: #2F5E14; }
+.cv-pill-retard    { background: var(--cv-pink);       color: #9B2230; }
+.cv-pill-venir     { background: var(--cv-yellow);     color: #7A5A00; }
+.cv-pill-plus_tard { background: #E8ECE4;              color: #4F5B47; }
+
+/* ---------- Ligne d'un vaccin dans le carnet ---------- */
+.cv-vax {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border-radius: 22px;
+    border-left: 8px solid var(--c, #D2D9CB);
+    box-shadow: var(--cv-shadow);
+}
+.cv-vax-fait      { --c: #A9D86E; }
+.cv-vax-retard    { --c: #F4A3AC; }
+.cv-vax-venir     { --c: #F5D858; }
+.cv-vax-plus_tard { --c: #D2D9CB; }
+.cv-vax-main  { flex: 1 1 240px; }
+.cv-vax-state { flex: 0 1 220px; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+.cv-vax-actions { flex: 1 1 360px; }
+.cv-vax-name { font-weight: 800; font-size: 1.1rem; }
+.cv-vax-meta { color: var(--cv-muted); font-size: 0.92rem; }
+
+/* ---------- Message quand il n'y a rien à afficher ---------- */
+.cv-empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--cv-muted);
+}
+
+/* ---------- Boutons : forme de pilule, vert foncé ---------- */
+.btn {
+    --bs-btn-border-radius: 999px;
+    --bs-btn-font-weight: 700;
+    --bs-btn-padding-x: 1.2rem;
+}
+.btn-sm { --bs-btn-padding-x: 0.95rem; }
+.btn-primary {
+    --bs-btn-bg: #3F7A22;
+    --bs-btn-border-color: #3F7A22;
+    --bs-btn-hover-bg: #336619;
+    --bs-btn-hover-border-color: #336619;
+    --bs-btn-active-bg: #2B5715;
+    --bs-btn-active-border-color: #2B5715;
+    --bs-btn-focus-shadow-rgb: 63, 122, 34;
+}
+.btn-outline-primary {
+    --bs-btn-color: #3F7A22;
+    --bs-btn-border-color: #3F7A22;
+    --bs-btn-hover-bg: #3F7A22;
+    --bs-btn-hover-border-color: #3F7A22;
+    --bs-btn-active-bg: #3F7A22;
+    --bs-btn-active-border-color: #3F7A22;
+    --bs-btn-focus-shadow-rgb: 63, 122, 34;
+}
+
+/* ---------- Formulaires ---------- */
+.form-label { font-weight: 700; font-size: 0.9rem; }
+.form-control,
+.form-select {
+    padding: 0.6rem 0.95rem;
+    border: 1.5px solid var(--cv-line);
+    border-radius: 16px;
+    background-color: #F8FBF2;
+}
+.form-control-sm,
+.form-select-sm { padding: 0.3rem 0.7rem; border-radius: 12px; }
+.form-control:focus,
+.form-select:focus {
+    background-color: #fff;
+    border-color: #7DB444;
+    box-shadow: 0 0 0 0.25rem rgba(125, 180, 68, 0.25);
+}
+
+/* ---------- Messages ---------- */
+.alert { border: 0; border-radius: 18px; }
+.alert-success { background: var(--cv-green-soft); color: #2F5E14; }
+.alert-danger  { background: var(--cv-pink);       color: #8B1F2B; }
+
+/* ---------- Impression (export PDF du carnet) ---------- */
+@media print {
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    body { background: #fff; }
+    .cv-card, .cv-hero, .cv-vax { box-shadow: none; }
+    .cv-hero::after { display: none; }
+    .cv-vax { break-inside: avoid; }
+}
